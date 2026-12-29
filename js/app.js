@@ -56,6 +56,31 @@ const customMsg = $("custom-msg");
 const customMeatsList = $("custom-meats-list");
 const customMeatsEmpty = $("custom-meats-empty");
 
+// Install hint (PWA)
+const installHint = $("install-hint");
+const btnInstall = $("btn-install");
+const btnInstallDismiss = $("btn-install-dismiss");
+
+// Grouping for the meat picker (display order + icons)
+const GROUP_ORDER = ["Poultry", "Beef", "Pork", "Fish & Seafood", "Custom"];
+const GROUP_EMOJI = {
+  Poultry: "🍗",
+  Beef: "🥩",
+  Pork: "🐷",
+  "Fish & Seafood": "🐟",
+  Custom: "✨"
+};
+function groupSlug(group) {
+  return String(group).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function groupOf(meatId) {
+  const entry = meats.find((m) => m.id === meatId);
+  return entry ? entry.group : "Custom";
+}
+
+// Tracks ids of items just added, so renderList can flag them for a pop-in animation
+const justAdded = new Set();
+
 // State
 let meats = [];            // full list (built-in + custom)
 let currentMeatId = null;
@@ -101,18 +126,42 @@ async function loadData() {
 
 function renderMeatSelect() {
   meatSelect.innerHTML = "";
-  // Grouped but flat: build options, dedupe by meat name shown via optgroup is complex;
-  // we list each (meat, cut) as its own option keyed by meat id.
+  // Dedupe (meat, cut) pairs and bucket by group so the picker is scannable.
   const seen = new Set();
+  const byGroup = {};
   meats.forEach((m) => {
     const key = `${m.name}|${m.cut}`;
     if (seen.has(key)) return;
     seen.add(key);
-    const o = document.createElement("option");
-    o.value = m.id;
-    o.textContent = `${m.name} — ${m.cut}`;
-    o.dataset.group = m.group;
-    meatSelect.appendChild(o);
+    (byGroup[m.group] || (byGroup[m.group] = [])).push(m);
+  });
+  GROUP_ORDER.forEach((group) => {
+    const groupMeats = byGroup[group];
+    if (!groupMeats || groupMeats.length === 0) return;
+    const og = document.createElement("optgroup");
+    og.label = `${GROUP_EMOJI[group] || ""} ${group}`;
+    groupMeats.forEach((m) => {
+      const o = document.createElement("option");
+      o.value = m.id;
+      o.textContent = `${m.name} — ${m.cut}`;
+      o.dataset.group = m.group;
+      og.appendChild(o);
+    });
+    meatSelect.appendChild(og);
+  });
+  // Any groups not in GROUP_ORDER still get rendered.
+  Object.keys(byGroup).forEach((group) => {
+    if (GROUP_ORDER.includes(group)) return;
+    const og = document.createElement("optgroup");
+    og.label = `${GROUP_EMOJI[group] || ""} ${group}`;
+    byGroup[group].forEach((m) => {
+      const o = document.createElement("option");
+      o.value = m.id;
+      o.textContent = `${m.name} — ${m.cut}`;
+      o.dataset.group = m.group;
+      og.appendChild(o);
+    });
+    meatSelect.appendChild(og);
   });
   // Keep selection valid
   if (meats.length > 0) {
@@ -184,6 +233,11 @@ meatSearch.addEventListener("input", () => {
     const show = o.textContent.toLowerCase().includes(term);
     o.style.display = show ? "" : "none";
   }
+  // Hide groups with no visible options left.
+  meatSelect.querySelectorAll("optgroup").forEach((og) => {
+    const hasVisible = Array.from(og.options).some((o) => o.style.display !== "none");
+    og.style.display = hasVisible ? "" : "none";
+  });
 });
 
 meatSelect.addEventListener("change", (e) => {
@@ -241,6 +295,7 @@ btnAdd.addEventListener("click", () => {
     fat: calc.fat
   };
   items.push(item);
+  justAdded.add(item.id);
   saveAndRenderList();
   updateResult();
 });
@@ -285,20 +340,27 @@ function renderList() {
   const totals = roundTotals(totalResults(items));
 
   items.forEach((item) => {
+    const group = groupOf(item.meatId);
+    const emoji = GROUP_EMOJI[group] || GROUP_EMOJI.Custom;
+    const isNew = justAdded.has(item.id);
     const li = document.createElement("li");
-    li.className = "item";
+    li.className = `item item--group-${groupSlug(group)}${isNew ? " item--new" : ""}`;
     li.innerHTML = `
+      <div class="item__icon" aria-hidden="true">${emoji}</div>
       <div class="item__info">
         <span class="item__name">${escapeHtml(item.name)} — ${escapeHtml(item.cut)}</span>
         <span class="item__detail">${item.state} · ${item.weight} ${item.unit} (${item.grams.toFixed(0)} g)</span>
       </div>
-      <div style="display:flex;align-items:center;gap:6px">
-        <span style="font-size:14px;color:#555">${item.protein.toFixed(1)} g · ${Math.round(item.kcal)} kcal · ${item.fat.toFixed(1)} g fat</span>
-        <button class="item__remove" data-id="${item.id}" title="Remove">&times;</button>
+      <div class="item__macro">
+        <span class="macro macro--protein">${item.protein.toFixed(1)} g</span>
+        <span class="macro macro--kcal">${Math.round(item.kcal)} kcal</span>
+        <span class="macro macro--fat">${item.fat.toFixed(1)} g fat</span>
       </div>
+      <button class="item__remove" data-id="${item.id}" title="Remove">&times;</button>
     `;
     listEl.appendChild(li);
   });
+  justAdded.clear();
 
   totProtein.textContent = totals.protein.toFixed(1);
   totKcal.textContent = totals.kcal.toLocaleString();
@@ -330,8 +392,9 @@ function renderCustomMeats() {
 
   custom.forEach((m) => {
     const li = document.createElement("li");
-    li.className = "item";
+    li.className = `item item--group-custom`;
     li.innerHTML = `
+      <div class="item__icon" aria-hidden="true">${GROUP_EMOJI.Custom}</div>
       <div class="item__info">
         <span class="item__name">${escapeHtml(m.name)} — ${escapeHtml(m.cut)}</span>
         <span class="item__detail">Custom · ${m.protein} g protein · ${m.kcal} kcal · ${m.fat} g fat per 100 g</span>
@@ -410,6 +473,35 @@ btnSaveCustom.addEventListener("click", () => {
   cFat.value = "";
   customMsg.textContent = "Saved! Your custom meat stays on this device.";
   customMsg.className = "custom-msg ok";
+});
+
+/* ------------------------------------------------------------------ */
+/*  PWA install hint                                                  */
+/* ------------------------------------------------------------------ */
+
+let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  // Prevent the browser's own automatic prompt; we show our banner instead.
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (installHint) installHint.style.display = "flex";
+});
+
+btnInstall?.addEventListener("click", async () => {
+  if (!deferredInstallPrompt) return;
+  const choice = await deferredInstallPrompt.prompt();
+  deferredInstallPrompt = null;
+  if (installHint) installHint.style.display = "none";
+});
+
+btnInstallDismiss?.addEventListener("click", () => {
+  if (installHint) installHint.style.display = "none";
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  if (installHint) installHint.style.display = "none";
 });
 
 /* ------------------------------------------------------------------ */

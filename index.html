@@ -17,9 +17,16 @@
       <p class="tagline">Protein, calories &amp; fat by weight — works offline</p>
     </header>
 
+    <!-- PWA install hint (shown when the browser offers installation) -->
+    <div id="install-hint" role="status" aria-live="polite">
+      <span><b>Install Meat Protein Calculator</b> — works offline, adds an icon to your home screen.</span>
+      <button id="btn-install" class="btn btn-install">Install</button>
+      <button id="btn-install-dismiss" class="btn-dismiss" aria-label="Dismiss install hint">×</button>
+    </div>
+
     <main>
       <!-- 1. Pick meat -->
-      <section class="card picker-card">
+      <section class="card picker-card card--group-beef">
         <h2>1. Pick a meat</h2>
         <div class="field">
           <label for="meat-search">Search meats</label>
@@ -75,17 +82,17 @@
       <section class="card results-card">
         <h2>3. Result (per serving)</h2>
         <div class="results-grid">
-          <div class="result-tile">
+          <div class="result-tile result-tile--protein">
             <span class="result-label">Protein</span>
             <span class="result-value" id="res-protein">–</span>
             <span class="result-unit">g</span>
           </div>
-          <div class="result-tile">
+          <div class="result-tile result-tile--kcal">
             <span class="result-label">Calories</span>
             <span class="result-value" id="res-kcal">–</span>
             <span class="result-unit">kcal</span>
           </div>
-          <div class="result-tile">
+          <div class="result-tile result-tile--fat">
             <span class="result-label">Fat</span>
             <span class="result-value" id="res-fat">–</span>
             <span class="result-unit">g</span>
@@ -95,14 +102,14 @@
       </section>
 
       <!-- 4. Add to list -->
-      <section class="card add-card">
+      <section class="card add-card card--group-custom">
         <h2>4. Add to list</h2>
         <button id="btn-add" class="btn btn-add">Add to list</button>
       </section>
     </main>
 
     <!-- List of added items -->
-    <section class="card list-card">
+    <section class="card list-card card--group-pork">
       <h2>Combined list</h2>
       <div id="list-empty" class="empty">No items yet. Add a meat above.</div>
       <ul id="meat-list-items" class="item-list"></ul>
@@ -120,7 +127,7 @@
     </section>
 
     <!-- Custom meat -->
-    <section class="card custom-card">
+    <section class="card custom-card card--group-custom">
       <h2>Add your own meat</h2>
       <p class="custom-hint">Saved on your device and kept after you close the app.</p>
       <div class="field row">

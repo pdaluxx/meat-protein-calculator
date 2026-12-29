@@ -96,7 +96,7 @@ async function loadData() {
   // 1) Built-in meats
   let builtIn = [];
   try {
-    const res = await fetch("/meats.json");
+    const res = await fetch("meats.json");
     if (!res.ok) throw new Error("meats.json not found");
     const data = await res.json();
     builtIn = data.meats || [];
@@ -511,7 +511,7 @@ window.addEventListener("appinstalled", () => {
 async function registerSW() {
   if ("serviceWorker" in navigator) {
     try {
-      await navigator.serviceWorker.register("/sw.js");
+      await navigator.serviceWorker.register("sw.js");
       console.log("Service worker registered");
     } catch (e) {
       console.error("Service worker registration failed:", e);

@@ -4,17 +4,17 @@
 
 const CACHE_NAME = "meat-protein-v1";
 const URLS_TO_CACHE = [
-  "/",
-  "/index.html",
-  "/css/app.css",
-  "/js/calc.js",
-  "/js/app.js",
-  "/js/storage.js",
-  "/meats.json",
-  "/manifest.json",
-  "/icons/icon-192.png",
-  "/icons/icon-512.png",
-  "/icons/apple-touch-icon.png"
+  "/meat-protein-calculator/",
+  "/meat-protein-calculator/index.html",
+  "/meat-protein-calculator/css/app.css",
+  "/meat-protein-calculator/js/calc.js",
+  "/meat-protein-calculator/js/app.js",
+  "/meat-protein-calculator/js/storage.js",
+  "/meat-protein-calculator/meats.json",
+  "/meat-protein-calculator/manifest.json",
+  "/meat-protein-calculator/icons/icon-192.png",
+  "/meat-protein-calculator/icons/icon-512.png",
+  "/meat-protein-calculator/icons/apple-touch-icon.png"
 ];
 
 // Install: cache everything

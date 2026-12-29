@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meat Protein Calculator</title>
+  <meta name="description" content="Calculate protein, calories and fat for meat by weight. Installable PWA, works offline.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <h1>🥩 Meat Protein Calculator</h1>
+      <p class="tagline">Protein, calories &amp; fat by weight — works offline</p>
+    </header>
+
+    <main>
+      <!-- 1. Pick meat -->
+      <section class="card picker-card">
+        <h2>1. Pick a meat</h2>
+        <div class="field">
+          <label for="meat-search">Search meats</label>
+          <input
+            type="search"
+            id="meat-search"
+            placeholder="Type to filter…"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          >
+        </div>
+        <div class="field row">
+          <label for="meat-list">Meat</label>
+          <select id="meat-list" required></select>
+        </div>
+        <div class="field row">
+          <label for="cut-list">Cut</label>
+          <select id="cut-list" required></select>
+        </div>
+        <div class="field row state-toggle">
+          <label class="pill-label">
+            <input type="radio" name="state" value="raw" checked> Raw
+          </label>
+          <label class="pill-label">
+            <input type="radio" name="state" value="cooked"> Cooked
+          </label>
+        </div>
+      </section>
+
+      <!-- 2. Weight -->
+      <section class="card weight-card">
+        <h2>2. Enter weight</h2>
+        <div class="field row weight-inputs">
+          <input
+            type="text"
+            id="weight"
+            placeholder="e.g. 200"
+            inputmode="decimal"
+            autocomplete="off"
+          >
+          <select id="weight-unit">
+            <option value="g">grams (g)</option>
+            <option value="kg">kilograms (kg)</option>
+            <option value="oz">ounces (oz)</option>
+            <option value="lb">pounds (lb)</option>
+          </select>
+        </div>
+        <p id="weight-error" class="error-msg" role="alert" aria-live="polite"></p>
+      </section>
+
+      <!-- 3. Results -->
+      <section class="card results-card">
+        <h2>3. Result (per serving)</h2>
+        <div class="results-grid">
+          <div class="result-tile">
+            <span class="result-label">Protein</span>
+            <span class="result-value" id="res-protein">–</span>
+            <span class="result-unit">g</span>
+          </div>
+          <div class="result-tile">
+            <span class="result-label">Calories</span>
+            <span class="result-value" id="res-kcal">–</span>
+            <span class="result-unit">kcal</span>
+          </div>
+          <div class="result-tile">
+            <span class="result-label">Fat</span>
+            <span class="result-value" id="res-fat">–</span>
+            <span class="result-unit">g</span>
+          </div>
+        </div>
+        <p id="res-basis" class="basis"></p>
+      </section>
+
+      <!-- 4. Add to list -->
+      <section class="card add-card">
+        <h2>4. Add to list</h2>
+        <button id="btn-add" class="btn btn-add">Add to list</button>
+      </section>
+    </main>
+
+    <!-- List of added items -->
+    <section class="card list-card">
+      <h2>Combined list</h2>
+      <div id="list-empty" class="empty">No items yet. Add a meat above.</div>
+      <ul id="meat-list-items" class="item-list"></ul>
+      <div class="list-actions">
+        <button id="btn-clear" class="btn btn-clear">Clear list</button>
+      </div>
+      <div class="totals" id="totals">
+        <div class="totals-row totals-row--grand">
+          <span>Total</span>
+          <span id="tot-protein">0</span> g protein ·
+          <span id="tot-kcal">0</span> kcal ·
+          <span id="tot-fat">0</span> g fat
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom meat -->
+    <section class="card custom-card">
+      <h2>Add your own meat</h2>
+      <p class="custom-hint">Saved on your device and kept after you close the app.</p>
+      <div class="field row">
+        <input type="text" id="c-name" placeholder="Name (e.g. Venison)">
+      </div>
+      <div class="field row">
+        <input type="text" id="c-cut" placeholder="Cut (e.g. Steak)">
+      </div>
+      <div class="field row custom-nums">
+        <input type="text" id="c-protein" placeholder="Protein per 100 g (g)">
+        <input type="text" id="c-kcal" placeholder="Calories per 100 g (kcal)">
+        <input type="text" id="c-fat" placeholder="Fat per 100 g (g)">
+      </div>
+      <div class="field row">
+        <button id="btn-save-custom" class="btn btn-save">Save custom meat</button>
+      </div>
+      <p id="custom-msg" class="custom-msg"></p>
+    </section>
+
+    <!-- Saved custom meats manager -->
+    <section class="card custom-card">
+      <h2>Your custom meats</h2>
+      <p class="custom-hint">Stored on your device. Delete to remove from the picker.</p>
+      <div id="custom-meats-list" class="item-list"></div>
+      <p id="custom-meats-empty" class="empty" style="display:none">No custom meats saved yet.</p>
+    </section>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "dataSource": "USDA FoodData Central (fdc.nal.usda.gov)",
+  "note": "Values are per 100 g. Each entry records the USDA FDC source ID (fdcId). Entries I could not verify against USDA are left out entirely.",
+  "meats": [
+    {
+      "id": "chicken-breast",
+      "name": "Chicken",
+      "cut": "Breast",
+      "group": "Poultry",
+      "fdcId": 2646170,
+      "source": "USDA FoodData Central - Chicken, breast, boneless, skinless, raw",
+      "per100g": { "protein": 22.5, "kcal": 106, "fat": 1.93 },
+      "rawPer100g": { "protein": 22.5, "kcal": 106, "fat": 1.93 },
+      "cookedPer100g": { "protein": 30.22, "kcal": 161, "fat": 3.52 },
+      "cookedFdcId": 2705956
+    },
+    {
+      "id": "chicken-thigh",
+      "name": "Chicken",
+      "cut": "Thigh",
+      "group": "Poultry",
+      "fdcId": 2646171,
+      "source": "USDA FoodData Central - Chicken, thigh, boneless, skinless, raw",
+      "per100g": { "protein": 18.6, "kcal": 144, "fat": 7.92 },
+      "rawPer100g": { "protein": 18.6, "kcal": 144, "fat": 7.92 },
+      "cookedPer100g": null,
+      "cookedFdcId": null
+    },
+    {
+      "id": "chicken-wing",
+      "name": "Chicken",
+      "cut": "Wing",
+      "group": "Poultry",
+      "fdcId": 2727568,
+      "source": "USDA FoodData Central - Chicken, wing, meat and skin, raw",
+      "per100g": { "protein": 18.4, "kcal": 168, "fat": 10.6 },
+      "rawPer100g": { "protein": 18.4, "kcal": 168, "fat": 10.6 },
+      "cookedPer100g": null,
+      "cookedFdcId": null
+    },
+    {
+      "id": "chicken-drumstick",
+      "name": "Chicken",
+      "cut": "Drumstick",
+      "group": "Poultry",
+      "fdcId": 2727566,
+      "source": "USDA FoodData Central - Chicken, drumstick, meat and skin, raw",
+      "per100g": { "protein": 18.4, "kcal": 130, "fat": 5.94 },
+      "rawPer100g": { "protein": 18.4, "kcal": 130, "fat": 5.94 },
+      "cookedPer100g": null,
+      "cookedFdcId": null
+    },
+    {
+      "id": "beef-ground-lean",
+      "name": "Beef",
+      "cut": "Lean ground",
+      "group": "Beef",
+      "fdcId": 2705853,
+      "source": "USDA FoodData Central - Beef, ground, raw",
+      "per100g": { "protein": 18.44, "kcal": 213, "fat": 14.88 },
+      "rawPer100g": { "protein": 18.44, "kcal": 213, "fat": 14.88 },
+      "cookedPer100g": null,
+      "cookedFdcId": null
+    },
+    {
+      "id": "beef-sirloin",
+      "name": "Beef",
+      "cut": "Sirloin",
+      "group": "Beef",
+      "fdcId": 2727574,
+      "source": "USDA FoodData Central - Beef, top sirloin steak, raw",
+      "per100g": { "protein": 22.0, "kcal": 140, "fat": 5.71 },
+      "rawPer100g": { "protein": 22.0, "kcal": 140, "fat": 5.71 },
+      "cookedPer100g": null,
+      "cookedFdcId": null
+    },
+    {
+      "id": "beef-ribeye",
+      "name": "Beef",
+      "cut": "Ribeye",
+      "group": "Beef",
+      "fdcId": 2646172,
+      "source": "USDA FoodData Central - Beef, ribeye, steak, boneless, choice, raw",
+      "per100g": { "protein": 18.7, "kcal": 254, "fat": 20.0 },
+      "rawPer100g": { "protein": 18.7, "kcal": 254, "fat": 20.0 },
+      "cookedPer100g": null,
+      "cookedFdcId": null
+    },
+    {
+      "id": "beef-brisket",
+      "name": "Beef",
+      "cut": "Brisket",
+      "group": "Beef",
+      "fdcId": 2705851,
+      "source": "USDA FoodData Central - Beef, brisket, raw",
+      "per100g": { "protein": 29.41, "kcal": 231, "fat": 12.04 },
+      "rawPer100g": { "protein": 29.41, "kcal": 231, "fat": 12.04 },
+      "cookedPer100g": null,
+      "cookedFdcId": null
+    },
+    {
+      "id": "pork-loin",
+      "name": "Pork",
+      "cut": "Loin",
+      "group": "Pork",
+      "fdcId": 2646168,
+      "source": "USDA FoodData Central - Pork, loin, boneless, raw",
+      "per100g": { "protein": 21.1, "kcal": 168, "fat": 9.47 },
+      "rawPer100g": { "protein": 21.1, "kcal": 168, "fat": 9.47 },
+      "cookedPer100g": null,
+      "cookedFdcId": null
+    },
+    {
+      "id": "salmon",
+      "name": "Salmon",
+      "cut": "Fillet",
+      "group": "Fish & Seafood",
+      "fdcId": 2706284,
+      "source": "USDA FoodData Central - Fish, salmon, raw",
+      "per100g": { "protein": 20.44, "kcal": 188, "fat": 11.16 },
+      "rawPer100g": { "protein": 20.44, "kcal": 188, "fat": 11.16 },
+      "cookedPer100g": null,
+      "cookedFdcId": null
+    }
+  ]
+}

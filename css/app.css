@@ -58,6 +58,7 @@ body {
   color: var(--color-text);
   line-height: 1.5;
   min-height: 100vh;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -65,6 +66,7 @@ body {
   max-width: 700px;
   margin: 0 auto;
   padding: 20px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -159,6 +161,7 @@ input[type="search"],
 input[type="text"],
 select {
   width: 100%;
+  max-width: 100%;
   padding: 11px 14px;
   font-size: 16px; /* prevents iOS zoom on focus */
   font-family: inherit;
@@ -272,6 +275,7 @@ input::-webkit-input-placeholder { color: #b6aaa0; }
   font-size: 13px;
   color: var(--color-muted);
   font-style: italic;
+  overflow-wrap: anywhere;
 }
 
 /* Buttons */
@@ -354,16 +358,18 @@ input::-webkit-input-placeholder { color: #b6aaa0; }
   color: var(--color-text-weak);
   display: block;
   margin-top: 2px;
+  overflow-wrap: break-word;
 }
 
 .item__macro {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-wrap: wrap;
   font-size: 12.5px;
   color: var(--color-text-weak);
 }
-.macro { font-weight: 800; white-space: nowrap; }
+.macro { font-weight: 800; white-space: normal; }
 .macro--protein { color: var(--color-nut-protein); }
 .macro--kcal { color: var(--color-nut-kcal); }
 .macro--fat { color: var(--color-nut-fat); }
@@ -418,7 +424,9 @@ input::-webkit-input-placeholder { color: #b6aaa0; }
   .result-value { font-size: 34px; }
   .custom-nums { grid-template-columns: 1fr; }
   .item { flex-wrap: wrap; }
-  .item__macro { order: 3; width: 100%; justify-content: flex-end; margin-top: 6px; }
+  .item__name { overflow-wrap: break-word; }
+  .item__macro { order: 3; width: 100%; justify-content: flex-end; margin-top: 6px; flex-wrap: wrap; }
+  .macro { white-space: normal; }
   .item__remove { order: 4; }
 }
 

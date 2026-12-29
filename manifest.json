@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "Meat Protein Calculator",
   "short_name": "Meat Protein",
   "description": "Calculate protein, calories and fat for meat by weight. Works offline and installs on your device.",
@@ -27,3 +27,4 @@
     }
   ]
 }
+

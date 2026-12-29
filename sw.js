@@ -1,4 +1,4 @@
-// Meat Protein Calculator — service worker
+﻿// Meat Protein Calculator â€” service worker
 // Caches all files including meats.json so the app works fully offline
 // on repeat visits.
 
@@ -58,3 +58,4 @@ self.addEventListener("fetch", (event) => {
     })
   );
 });
+

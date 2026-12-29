@@ -53,6 +53,7 @@
 html {
   font-family: var(--font);
   overflow-x: hidden;
+  width: 100%;
 }
 
 body {
@@ -62,6 +63,7 @@ body {
   line-height: 1.5;
   min-height: 100vh;
   overflow-x: hidden;
+  width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -220,7 +222,7 @@ input::-webkit-input-placeholder { color: #b6aaa0; }
 }
 
 /* Weight inputs */
-.weight-inputs { display: flex; gap: 10px; }
+.weight-inputs { display: flex; flex-wrap: wrap; gap: 10px; }
 .weight-inputs input[type="text"] { flex: 1; min-width: 0; }
 .weight-inputs select { flex: 0 0 auto; }
 
@@ -351,6 +353,7 @@ input::-webkit-input-placeholder { color: #b6aaa0; }
 .item--group-custom .item__icon { background: var(--color-custom-light); color: var(--color-custom); }
 
 .item__info { flex: 1; min-width: 0; }
+.item__name { overflow-wrap: break-word; }
 .item__name {
   font-weight: 800;
   font-size: 15px;

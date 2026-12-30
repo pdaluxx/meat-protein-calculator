@@ -62,12 +62,13 @@ const btnInstall = $("btn-install");
 const btnInstallDismiss = $("btn-install-dismiss");
 
 // Grouping for the meat picker (display order + icons)
-const GROUP_ORDER = ["Poultry", "Beef", "Pork", "Fish & Seafood", "Custom"];
+const GROUP_ORDER = ["Poultry", "Beef", "Pork", "Fish & Seafood", "Egg", "Custom"];
 const GROUP_EMOJI = {
   Poultry: "🍗",
   Beef: "🥩",
   Pork: "🐷",
   "Fish & Seafood": "🐟",
+  Egg: "🥚",
   Custom: "✨"
 };
 function groupSlug(group) {

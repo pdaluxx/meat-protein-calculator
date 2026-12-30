@@ -33,6 +33,7 @@ Verified entries (source: USDA FoodData Central):
 | Beef | Brisket | 2705851 | 29.41 g | 231 | 12.04 g |
 | Pork | Loin | 2646168 | 21.1 g | 168 | 9.47 g |
 | Salmon | Fillet | 2706284 | 20.44 g | 188 | 11.16 g |
+| Egg | Whole | 171287 | 12.56 g | 143 | 9.51 g |
 
 **Not yet included** (I could not verify these against USDA before building): pork belly, pork shoulder, pork ribs, duck, goat, lamb, turkey, frog, tilapia, snakehead, catfish, tuna, shrimp, squid, crab. You can add any of these yourself as a custom meat using the "Add your own meat" form, and they'll persist on your device.
 

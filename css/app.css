@@ -16,6 +16,8 @@
   --color-pork-light: #fdeef1;
   --color-fish: #0e7490;
   --color-fish-light: #e6f2f5;
+  --color-egg: #ca8a04;
+  --color-egg-light: #fefce8;
   --color-custom: #6b7280;
   --color-custom-light: #f2f2f3;
 
@@ -149,6 +151,7 @@ body {
 .card--group-poultry { border-left: 4px solid var(--color-poultry); }
 .card--group-pork    { border-left: 4px solid var(--color-pork); }
 .card--group-fish    { border-left: 4px solid var(--color-fish); }
+.card--group-egg     { border-left: 4px solid var(--color-egg); }
 .card--group-custom  { border-left: 4px solid var(--color-custom); }
 
 /* Fields */
@@ -350,6 +353,7 @@ input::-webkit-input-placeholder { color: #b6aaa0; }
 .item--group-beef .item__icon { background: var(--color-meat-light); color: var(--color-meat); }
 .item--group-pork .item__icon { background: var(--color-pork-light); color: var(--color-pork); }
 .item--group-fish .item__icon { background: var(--color-fish-light); color: var(--color-fish); }
+.item--group-egg .item__icon { background: var(--color-egg-light); color: var(--color-egg); }
 .item--group-custom .item__icon { background: var(--color-custom-light); color: var(--color-custom); }
 
 .item__info { flex: 1; min-width: 0; }

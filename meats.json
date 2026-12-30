@@ -122,6 +122,18 @@
       "rawPer100g": { "protein": 20.44, "kcal": 188, "fat": 11.16 },
       "cookedPer100g": null,
       "cookedFdcId": null
+    },
+    {
+      "id": "egg",
+      "name": "Egg",
+      "cut": "Whole",
+      "group": "Egg",
+      "fdcId": 171287,
+      "source": "USDA FoodData Central - Egg, whole, raw, fresh",
+      "per100g": { "protein": 12.56, "kcal": 143, "fat": 9.51 },
+      "rawPer100g": { "protein": 12.56, "kcal": 143, "fat": 9.51 },
+      "cookedPer100g": null,
+      "cookedFdcId": null
     }
   ]
 }
